@@ -15,11 +15,11 @@ const author = {
   name: "David W. Keith",
   email: "me@dwk.io",
   url: "https://dwk.io/",
-  fediverse: "@dwk@xn--4t8h.dwk.io",
+  fediverse: "@dwk@dwk.io",
   bio: "Writing about technology, food, and creative projects. Based in Santa Clara, CA.",
   avatar: "/img/avatar.png",
   alternates: {
-    mastodon: "https://xn--4t8h.dwk.io/@Dwk",
+    mastodon: "https://dwk.io/",
     keybase: "https://keybase.io/dwkeith",
     facebook: "https://www.facebook.com/davidwkeith",
     reddit: "https://www.reddit.com/user/dwkeith",
