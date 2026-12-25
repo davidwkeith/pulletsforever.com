@@ -14,8 +14,7 @@ export async function getStaticPaths() {
   const all = await getCollection("posts", ({ data }: Post) => {
     return import.meta.env.PROD ? !data.draft : true;
   });
-  // Drafts get a page in dev (for previewing) but never in production.
-  const ordered = publishedPosts(all, { includeDrafts: !import.meta.env.PROD });
+  const ordered = publishedPosts(all);
   return ordered.map((post, idx) => ({
     params: { slug: post.id },
     props: {
