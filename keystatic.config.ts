@@ -56,6 +56,9 @@ export default config({
           label: "Content",
           extension: "md",
           options: {
+            // Keystatic saves a table as a Markdoc tag, which Markdown shows as
+            // text. With tables off, it does not open a post that has one.
+            table: false,
             image: {
               directory: "src/assets/blog",
               publicPath: "/images/blog/",
