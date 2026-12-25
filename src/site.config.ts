@@ -35,11 +35,6 @@ const webmention = {
   pingback: `https://webmention.io/${site}/xmlrpc`,
 };
 
-const indieauth = {
-  authorization_endpoint: "https://indieauth.com/auth",
-  token_endpoint: "https://indieauth.com/token",
-};
-
 const websub = {
   hub: "https://pubsubhubbub.superfeedr.com/",
 };
@@ -131,8 +126,6 @@ const headLinks: HeadLink[] = [
   { rel: "reply-to", href: `mailto:${email}` },
   { rel: "webmention", href: webmention.endpoint },
   { rel: "pingback", href: webmention.pingback },
-  { rel: "authorization_endpoint", href: indieauth.authorization_endpoint },
-  { rel: "token_endpoint", href: indieauth.token_endpoint },
   { rel: "hub", href: websub.hub },
 ];
 
@@ -150,7 +143,6 @@ export const siteConfig = {
   logo,
   author,
   webmention,
-  indieauth,
   websub,
   analytics,
   schema,
