@@ -1,7 +1,7 @@
 /**
  * Keystatic CMS configuration — the visual editor at `/keystatic` (dev only).
  *
- * Local-file storage: edits write `.mdoc` files in `src/content/posts/`, which
+ * Local-file storage: edits write `.md` files in `src/content/posts/`, which
  * are committed and deployed as a static build. The schema here mirrors the Zod
  * schema in `src/content.config.ts`; both validate the same frontmatter.
  *
@@ -54,7 +54,11 @@ export default config({
         }),
         content: fields.markdoc({
           label: "Content",
+          extension: "md",
           options: {
+            // Keystatic saves a table as a Markdoc tag, which Markdown shows as
+            // text. With tables off, it does not open a post that has one.
+            table: false,
             image: {
               directory: "src/assets/blog",
               publicPath: "/images/blog/",

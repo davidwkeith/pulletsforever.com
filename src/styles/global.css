@@ -431,7 +431,7 @@ blockquote.aside:nth-of-type(even) footer {
 }
 
 /* ---------------------------------------------------------------------------
- * Markdown header anchors (Markdoc emits these when an anchor plugin lands)
+ * Markdown header anchors (for when an anchor plugin lands)
  * --------------------------------------------------------------------------- */
 
 .header-anchor {
@@ -880,7 +880,7 @@ a[href].sidebar-handle:active {
   margin: 4em 0 1em;
 }
 
-/* Footnotes (markdown-it-footnote default markup) */
+/* Footnotes (markup from `remark-posts.ts`) */
 .footnote-ref a,
 .footnote-backref {
   text-decoration: none;
@@ -1294,4 +1294,145 @@ footer a {
   @page {
     margin: 2cm;
   }
+}
+
+/* Before/after image slider (`ImageCompare.astro`) */
+.compare {
+  margin: 1.5rem 0;
+}
+
+.compare-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  line-height: 0;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+}
+
+.compare-layer {
+  position: relative;
+  inset: 0;
+}
+
+.compare-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.compare-before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare-before img {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.compare-label {
+  position: absolute;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.compare-label-before {
+  left: 0.6rem;
+}
+
+.compare-label-after {
+  right: 0.6rem;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.compare-range:focus-visible + .compare-divider .compare-handle {
+  outline: 2px solid var(--color-link, #0366d6);
+  outline-offset: 3px;
+}
+
+.compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2.25rem;
+  height: 100%;
+  cursor: ew-resize;
+}
+
+.compare-range::-moz-range-thumb {
+  width: 2.25rem;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.compare-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.compare figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9em;
+  text-align: center;
+  color: var(--color-muted, #666);
+  font-style: italic;
 }

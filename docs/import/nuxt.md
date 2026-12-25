@@ -79,5 +79,5 @@ Nuxt Content generates URLs from the file path under `content/`:
 
 - **Nuxt Content v1 vs v2**: v1 uses `content/` with a different query API. v2 uses MDC (Markdown Components) syntax. Content files are similar but v2 may have more component syntax to strip.
 - **Auto-generated fields**: `createdAt`, `updatedAt` are derived from git history by Nuxt Content v2. They may not exist in the frontmatter — check git log dates as fallback.
-- **Vue components in content**: Nuxt Content allows embedding Vue components. These can't be converted to Markdoc — strip and note for manual recreation.
+- **Vue components in content**: Nuxt Content allows embedding Vue components. These can't be converted to Markdown — strip and note for manual recreation.
 - **Dynamic content from APIs**: Some Nuxt sites use `$fetch` or `useFetch` to load content from external APIs. If `content/` is empty, ask the owner about their data source.

@@ -1,6 +1,6 @@
 /**
  * Astro content collection schemas. Validates frontmatter at build time
- * for every Markdoc file in `src/content/`.
+ * for every Markdown file in `src/content/`.
  *
  * @see https://docs.astro.build/en/guides/content-collections/
  * @module
@@ -11,7 +11,7 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const posts = defineCollection({
-  loader: glob({ pattern: "**/*.mdoc", base: "./src/content/posts" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),

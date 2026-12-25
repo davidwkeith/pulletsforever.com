@@ -99,8 +99,8 @@ form-action 'self' https://GHOST_URL
 
 See `docs/newsletter-sending.md` for the full workflow. In brief:
 
-1. The Webmaster reads the published `.mdoc` file
-2. Converts the Markdoc content to HTML
+1. The Webmaster reads the published `.md` file
+2. Converts the Markdown content to HTML
 3. Pushes it to Ghost via the Admin API with the `newsletter` parameter
 4. Ghost sends it to all subscribers via Mailgun
 5. The Ghost post URL is added to the `syndication` frontmatter field

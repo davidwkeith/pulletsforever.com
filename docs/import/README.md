@@ -33,7 +33,7 @@ These platforms serve content from their own infrastructure. The import skill fe
 
 ## Static site generators
 
-These are local file migrations. The owner has a project directory with source files that need to be converted to Anglesite's Astro/Markdoc format.
+These are local file migrations. The owner has a project directory with source files that need to be converted to Anglesite's Astro/Markdown format.
 
 - [Hugo](hugo.md) — Markdown in `content/`, YAML/TOML/JSON frontmatter, shortcodes
 - [Jekyll](jekyll.md) — Markdown in `_posts/`, date-prefixed filenames, Liquid tags
@@ -51,7 +51,7 @@ These are local file migrations. The owner has a project directory with source f
 1. The skill detects the platform (from a URL or from config files in a local directory)
 2. It reads the matching guide from `docs/import/`
 3. It follows the guide's frontmatter mapping and content conversion rules
-4. All content lands as `.mdoc` files in `src/content/posts/` with the schema defined in `src/content/config.ts`
+4. All content lands as `.md` files in `src/content/posts/` with the schema defined in `src/content/config.ts`
 
 ## Frontmatter target schema
 
