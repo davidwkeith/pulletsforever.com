@@ -2,19 +2,20 @@
  * Astro configuration. Site identity comes from `.site-config`. Output is
  * fully static. The Keystatic CMS is wired dev-only — the `keystatic()`
  * integration is added only under `astro dev`, so the production build stays
- * static with no adapter; edits are made locally and committed as `.mdoc` files.
+ * static with no adapter; edits are made locally and committed as `.md` files.
  *
  * @see https://docs.astro.build/en/reference/configuration-reference/
  * @module
  */
 
 import { defineConfig } from "astro/config";
-import markdoc from "@astrojs/markdoc";
+import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import react from "@astrojs/react";
 import keystatic from "@keystatic/astro";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import remarkPosts from "./src/utils/remark-posts.ts";
 
 /** True when running `astro dev`, false during `astro build`. */
 const isDev =
@@ -69,7 +70,12 @@ export default defineConfig({
     // for style-src.
     inlineStylesheets: "never",
   },
-  integrations: [react(), markdoc(), ...(isDev ? [keystatic()] : []), sitemap()],
+  integrations: [react(), ...(isDev ? [keystatic()] : []), sitemap()],
+  markdown: {
+    // Shiki writes inline styles, which the CSP blocks.
+    syntaxHighlight: false,
+    processor: unified({ smartypants: false, remarkPlugins: [remarkPosts] }),
+  },
   vite: isDev
     ? {
         server: {

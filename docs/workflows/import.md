@@ -36,7 +36,7 @@ If the directory contains an SSG project, the workflow directs you to use the [c
 2. Read the shared guidance doc: `docs/import/hosted-platforms.md`
 3. Read the platform-specific doc: `docs/import/PLATFORM.md`
 4. Extract content (RSS feed, API, or HTML scraping)
-5. Convert to Markdoc (`.mdoc`) files in `src/content/posts/`
+5. Convert to Markdown (`.md`) files in `src/content/posts/`
 6. Download images to `public/images/blog/`
 7. Generate redirect mappings from old URLs
 8. Run `npm run build` to verify
@@ -44,7 +44,7 @@ If the directory contains an SSG project, the workflow directs you to use the [c
 
 ## Content format
 
-Imported posts land as `.mdoc` files in `src/content/posts/` with frontmatter:
+Imported posts land as `.md` files in `src/content/posts/` with frontmatter:
 
 ```yaml
 title: "Post Title"

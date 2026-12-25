@@ -2,7 +2,7 @@
  * Hero image resolution for the single-source `src/assets/blog/` layout.
  *
  * Body posts reference heroes as the virtual key `/images/blog/{file}`.
- * The rendered page resolves this via `MarkdocImage.astro`; the feeds and
+ * The rendered page resolves this via `remark-posts.ts`; the feeds and
  * the `text/markdown` view resolve it here to the same content-hashed
  * `_astro/…webp` asset, so no copy lives in `public/`.
  */
@@ -40,10 +40,35 @@ export async function rewriteBlogImageUrls(
   return text.replace(BLOG_IMG_RE, (match) => resolved.get(match) ?? match);
 }
 
+/** The attribute that Astro leaves in rendered Markdown for a local image. */
+const PLACEHOLDER_RE = /__ASTRO_IMAGE_="([^"]*)"/g;
+
+/**
+ * Replace each image placeholder in rendered Markdown with plain `src`, `alt`
+ * and `title` attributes. Astro does this itself only when it renders a page.
+ */
+export async function rewriteImagePlaceholders(
+  html: string,
+  resolver: (publicPath: string) => Promise<string | null>,
+): Promise<string> {
+  const withPaths = html.replace(PLACEHOLDER_RE, (_match, value: string) => {
+    const image = JSON.parse(
+      value.replace(/&#x22;|&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#x26;|&amp;/g, "&"),
+    ) as { src: string; alt?: string; title?: string };
+    const file = decodeURI(image.src).split("/").pop();
+    const attribute = (name: string, text: string | undefined) =>
+      text === undefined
+        ? ""
+        : ` ${name}="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"`;
+    return `src="/images/blog/${file}"${attribute("alt", image.alt)}${attribute("title", image.title)}`;
+  });
+  return rewriteBlogImageUrls(withPaths, resolver);
+}
+
 /**
  * Resolve a `/images/blog/{file}` key to its hashed `_astro` URL via
  * astro:assets. Uses default `getImage` options to match the variant
- * `MarkdocImage.astro`'s `<Image>` already emits. Returns `null` for
+ * that the page already emits. Returns `null` for
  * non-blog paths or unknown files.
  */
 export async function resolveBlogImage(

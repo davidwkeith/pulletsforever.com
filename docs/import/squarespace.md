@@ -31,7 +31,7 @@ Parse the WXR XML the same way as a WordPress export:
 | `<title>` | `title` | Direct copy |
 | `<content:encoded>` | body | Full HTML → convert to Markdown |
 | `<wp:post_date>` | `publishDate` | YYYY-MM-DD HH:MM:SS → YYYY-MM-DD |
-| `<wp:post_name>` | filename | Slug for `.mdoc` filename |
+| `<wp:post_name>` | filename | Slug for `.md` filename |
 | `<wp:post_type>` | — | "post" or "page" — used to sort into lists |
 | `<category domain="post_tag">` | `tags` | Tag names |
 | `<category domain="category">` | `tags` | Category names (merge with tags) |

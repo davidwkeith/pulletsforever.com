@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Create a new blog post as a Markdoc file in src/content/posts/.
+ * Create a new blog post as a Markdown file in src/content/posts/.
  *
  * Usage:
  *   npm run new-post "My Post Title"
@@ -34,7 +34,7 @@ draft: true
 
 `;
 
-const filePath = join("src/content/posts", `${slug}.mdoc`);
+const filePath = join("src/content/posts", `${slug}.md`);
 
 if (existsSync(filePath)) {
   console.error(`Error: File already exists: ${filePath}`);
