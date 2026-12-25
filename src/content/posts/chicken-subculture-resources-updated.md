@@ -8,7 +8,7 @@ draft: false
 
 This will likely continue to be updated as my definitive list of chicken farmers fighting the system. If you come across any resource not listed here, please let me know.
 
-- [Duluth City Chickens](http://www.duluthcitychickens.org/ "Duluth City Chickens")
+- [Duluth City Chickens](https://web.archive.org/web/20080113040409/http://www.duluthcitychickens.org/ "Duluth City Chickens, January 2008 — Internet Archive")
 
 - [Mad City Chickens](https://webarchive.library.unt.edu/eot2008/20090115213544/http://madcitychickens.com/index.html "Mad City Chickens, January 2009 — UNT Web Archive")
 
