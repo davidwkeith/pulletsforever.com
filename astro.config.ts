@@ -76,5 +76,9 @@ export default defineConfig({
           https: getHttpsConfig(),
         },
       }
-    : {},
+    : {
+        // Always emit scripts as files. Astro inlines small ones, and the CSP
+        // blocks inline scripts (the image comparison slider did not work).
+        build: { assetsInlineLimit: 0 },
+      },
 });

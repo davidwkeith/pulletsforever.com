@@ -64,17 +64,17 @@ All well and great, but when I deleted my cookies for make-digital.com using the
 </form>
 ```
 
-You will notice another POST form, but this time with no action URL. What that tells the browser is that when the form is completed it should be sent back to the current URL. The current URL is the address of the PDF and I was able to change the POST to a GET again and add the email=user@domain.com to the end of my URL for:
+You will notice another POST form, but this time with no action URL. What that tells the browser is that when the form is completed it should be sent back to the current URL. The current URL is the address of the PDF and I was able to change the POST to a GET again and add the email=YOUR_EMAIL to the end of my URL for:
 
 ```
-http://www.make-digital.com/make/vol23/Download_submit.action?pgs=all&lm=1280161230000&email=user@domain.com
+http://www.make-digital.com/make/vol23/Download_submit.action?pgs=all&lm=1280161230000&email=YOUR_EMAIL
 ```
 
 With a valid email address this URL just returns a cookie with your login credentials and a 302 redirect back to the original page. The download page is just a simple HTML page with a JavaScript onload handler that initiates the download.
 
 Simple enough to turn into an RSS feed for iTunes so I can read on my iPad. I chose to write it in PHP as my web host supports that language, but it could have been done in almost any language. The steps to do so are pretty straightforward:
 
-1. Create a PHP version of the RSS feed that just takes a URL like make.php?email=user@domain.com and returns an RSS feed with links that contain the email address.
+1. Create a PHP version of the RSS feed that just takes a URL like make.php?email=YOUR_EMAIL and returns an RSS feed with links that contain the email address.
 
 1. Create a proxy script that takes the email address, magazine, and issue information and scrapes CoverLeaf's pages to return a 302 redirect to the actual URL where the PDF can be found.
 

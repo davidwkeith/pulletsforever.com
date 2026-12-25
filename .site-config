@@ -8,3 +8,6 @@ EXPLAIN_STEPS=true
 ANGLESITE_VERSION=1.1.0
 # Emails intentionally published in post content (skipped by the PII scan):
 PII_EMAIL_ALLOW=dwk@mastodon.social,dwk@tara.ai,dwk@xn--4t8h.dwk.io,user@domain.com
+# Where the site is published. Anglesite asks before it replaces this Worker.
+CF_PROJECT_NAME=pulletsforever-com
+SITE_URL=https://pulletsforever.com
