@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { rewriteBlogImageUrls } from "./blog-images.ts";
+import { rewriteBlogImageUrls, rewriteImagePlaceholders } from "./blog-images.ts";
 
 const stub = async (p: string) =>
   p === "/images/blog/hero.png" ? "/_astro/hero.abc123.webp" : null;
@@ -13,12 +13,12 @@ describe("rewriteBlogImageUrls", () => {
     expect(out).toBe("![alt](/_astro/hero.abc123.webp)");
   });
 
-  it("rewrites compare-tag attributes", async () => {
+  it("rewrites HTML attributes", async () => {
     const input =
-      '{% compare before="/images/blog/hero.png" after="/images/blog/hero.png" %}';
+      '<a href="/images/blog/hero.png"><img src="/images/blog/hero.png"></a>';
     const out = await rewriteBlogImageUrls(input, stub);
     expect(out).toBe(
-      '{% compare before="/_astro/hero.abc123.webp" after="/_astro/hero.abc123.webp" %}',
+      '<a href="/_astro/hero.abc123.webp"><img src="/_astro/hero.abc123.webp"></a>',
     );
   });
 
@@ -36,5 +36,15 @@ describe("rewriteBlogImageUrls", () => {
       stub,
     );
     expect(out).toBe("![x](/images/pages/foo.png)");
+  });
+});
+
+describe("rewriteImagePlaceholders", () => {
+  it("resolves the image and keeps its alt text and title", async () => {
+    const html =
+      '<img __ASTRO_IMAGE_="{&#x22;src&#x22;:&#x22;../../assets/blog/hero.png&#x22;,&#x22;alt&#x22;:&#x22;A \\&#x22;b\\&#x22; &#x26; c&#x22;,&#x22;title&#x22;:&#x22;T&#x22;,&#x22;index&#x22;:0}">';
+    expect(await rewriteImagePlaceholders(html, stub)).toBe(
+      '<img src="/_astro/hero.abc123.webp" alt="A &quot;b&quot; &amp; c" title="T">',
+    );
   });
 });

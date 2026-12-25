@@ -1,18 +1,13 @@
 /**
  * Shared utilities for Atom and JSON feed generation.
  *
- * Renders a Markdoc post body to HTML, absolutizes any relative URLs against
- * the site origin, and tags posts with a normalized list of categories.
+ * Takes a post's rendered HTML, absolutizes any relative URLs against the
+ * site origin, and tags posts with a normalized list of categories.
  */
 
-import Markdoc from "@markdoc/markdoc";
 import type { CollectionEntry } from "astro:content";
-import { applyFootnotePatch, footnoteTags } from "./footnotes.ts";
-import { applyTypographyPatch } from "./typography.ts";
-import { rewriteBlogImageUrls, resolveBlogImage } from "./blog-images.ts";
-
-applyFootnotePatch();
-applyTypographyPatch();
+import { rewriteImagePlaceholders, resolveBlogImage } from "./blog-images.ts";
+import { hasFootnotes } from "./remark-posts.ts";
 
 export type Post = CollectionEntry<"posts">;
 
@@ -22,26 +17,32 @@ export function filterTagList(tags: readonly string[] | undefined): string[] {
   return (tags ?? []).filter((tag) => !RESERVED_TAGS.has(tag));
 }
 
-/** Render the Markdoc body of a post to HTML with hero URLs resolved. */
+/** The rendered HTML of a post with its images resolved. */
 export async function renderPostHtml(post: Post): Promise<string> {
-  const ast = Markdoc.parse(post.body ?? "");
-  const transformed = Markdoc.transform(ast, { tags: footnoteTags });
-  const html = Markdoc.renderers.html(transformed);
-  return rewriteBlogImageUrls(html, resolveBlogImage);
+  const html = await rewriteImagePlaceholders(
+    post.rendered?.html ?? "",
+    resolveBlogImage,
+  );
+  // The site styles a quote's attribution. A feed reader needs the dash.
+  const quoted = html.replace(/<footer>(.*?)<\/footer>/gs, "<p>— $1</p>");
+  return `<article>${quoted}</article>`;
 }
 
 /**
  * Rewrite relative `href` and `src` attributes to absolute URLs against
  * `siteOrigin`. Mirrors `convertHtmlToAbsoluteUrls` from the old feed.
+ * Matches only inside a tag, so an HTML example in a code block stays as is.
  */
 export function absolutizeHtml(html: string, siteOrigin: string): string {
   const origin = siteOrigin.replace(/\/$/, "");
-  return html.replace(
-    /\b(href|src)="(?!https?:\/\/|mailto:|data:|#)([^"]*)"/g,
-    (_match, attr: string, value: string) => {
-      const path = value.startsWith("/") ? value : `/${value}`;
-      return `${attr}="${origin}${path}"`;
-    },
+  return html.replace(/<[a-z](?:"[^"]*"|[^"<>])*>/gi, (tag) =>
+    tag.replace(
+      /\b(href|src)="(?!https?:\/\/|mailto:|data:|#)([^"]*)"/g,
+      (_match, attr: string, value: string) => {
+        const path = value.startsWith("/") ? value : `/${value}`;
+        return `${attr}="${origin}${path}"`;
+      },
+    ),
   );
 }
 
@@ -60,9 +61,8 @@ export async function renderArticleForFeed(
   siteOrigin: string,
 ): Promise<string> {
   const body = absolutizeHtml(await renderPostHtml(post), siteOrigin);
-  const hasFootnotes = /^\[\^[^\]]+\]:/m.test(post.body ?? "");
   let html = `  ${body}\n`;
-  if (!hasFootnotes) {
+  if (!hasFootnotes(post.body)) {
     html += `  <p class="signature">-dwk</p>`;
   }
   return html;
@@ -112,7 +112,7 @@ export function relatedPosts(
   return candidates.slice(0, limit).map((item) => item.post);
 }
 
-/** Estimated reading time in minutes from a post's raw Markdoc body. */
+/** Estimated reading time in minutes from a post's raw Markdown body. */
 export function readingMinutes(body: string | undefined): number {
   if (!body) return 1;
   const words = body.split(/\s+/).filter(Boolean).length;

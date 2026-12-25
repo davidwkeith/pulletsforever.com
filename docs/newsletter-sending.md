@@ -30,7 +30,7 @@ The token is sent as a Bearer token in the Authorization header.
 
 ### Sending a post as newsletter
 
-**Step 1:** Read the blog post from `src/content/posts/SLUG.mdoc`. Convert the Markdoc content to HTML suitable for email.
+**Step 1:** Read the blog post from `src/content/posts/SLUG.md`. Convert the Markdown content to HTML suitable for email.
 
 **Step 2:** Push to Ghost Admin API:
 
@@ -56,7 +56,7 @@ Key parameters:
 
 **Step 3:** Ghost processes the post and sends it via Mailgun to all subscribed members.
 
-**Step 4:** Add the Ghost post URL to the `syndication` field in the `.mdoc` frontmatter to preserve provenance (ADR-0006):
+**Step 4:** Add the Ghost post URL to the `syndication` field in the `.md` frontmatter to preserve provenance (ADR-0006):
 
 ```yaml
 syndication:
@@ -104,7 +104,7 @@ Key parameters:
 - `body` — Markdown content (Buttondown renders Markdown natively)
 - `status: "about_to_send"` — sends immediately. Use `"draft"` to save without sending.
 
-Buttondown accepts Markdown directly — no HTML conversion needed. The `.mdoc` content can be sent with minimal cleanup (strip Markdoc-specific tags if any).
+Buttondown accepts Markdown directly — no HTML conversion needed. The `.md` content can be sent with minimal cleanup (replace a `<figure class="compare">` with its two images).
 
 ### Alternative: owner sends manually
 

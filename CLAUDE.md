@@ -1,6 +1,6 @@
 # pulletsforever.com
 
-Personal blog. Built with [Anglesite](https://anglesite.dwk.io) (Astro 6 + Markdoc + Keystatic CMS) and deployed to Cloudflare Workers (Static Assets) with a Worker that handles content negotiation. Posts live in `src/content/posts/` as `.mdoc` files.
+Personal blog. Built with [Anglesite](https://anglesite.dwk.io) (Astro 7 + Markdown + Keystatic CMS) and deployed to Cloudflare Workers (Static Assets) with a Worker that handles content negotiation. Posts live in `src/content/posts/` as `.md` files.
 
 ## Commands
 
@@ -35,7 +35,7 @@ Prefer a git worktree by default when starting any non-trivial change — a feat
 - **Pages and routes**: `src/pages/*.astro` (UI) and `src/pages/**/*.ts` (API endpoints — feeds, llms.txt, .well-known)
 - **Layouts**: `src/layouts/BaseLayout.astro` — single shared layout
 - **Site config**: `src/site.config.ts` — single source of truth for identity, IndieWeb endpoints, head links, JSON-LD schema
-- **Content**: `src/content/posts/*.mdoc` (Markdoc), schema in `src/content.config.ts`
+- **Content**: `src/content/posts/*.md` (Markdown), schema in `src/content.config.ts`. `src/utils/remark-posts.ts` adds footnote marks, `--` to em dash, quote attributions (`-- Name` as the last line of a quote), `[!aside]` quotes and optimized images. After a change to it, run `npx astro build --force` once, because Astro caches rendered posts. A before/after image slider is a `<figure class="compare">` with two images; see `src/components/ImageCompare.astro`
 - **CMS**: `keystatic.config.ts` (visual editor at `/keystatic` in dev)
 - **Static assets**: `public/` — copied verbatim to `dist/`. Hero/blog images live **only** in `src/assets/blog/` named `{slug}-{name}.{ext}`; bodies reference them as the virtual path `/images/blog/{slug}-{name}.{ext}`, resolved to the optimized `_astro` asset by `src/utils/blog-images.ts` (page, feeds, and the markdown view). There is no `public/images/blog/`.
 - **Worker**: `worker/site-entry.ts` serves `dist/` and handles `Accept: text/markdown` content negotiation by serving the matching `index.md` produced by `src/pages/[slug]/index.md.ts`. Tests in `worker/site-entry.test.ts`.
@@ -48,7 +48,7 @@ Prefer a git worktree by default when starting any non-trivial change — a feat
 npm run new-post "My Post Title"
 ```
 
-Writes a `src/content/posts/my-post-title.mdoc` stub with `draft: true`. Edit, set `draft: false`, then build. For posts with images, drop files into `src/assets/blog/` named `{slug}-{name}.{ext}` and reference in the body as `/images/blog/{slug}-{name}.{ext}` (a virtual path resolved to the optimized asset; no file is committed under `public/`).
+Writes a `src/content/posts/my-post-title.md` stub with `draft: true`. Edit, set `draft: false`, then build. For posts with images, drop files into `src/assets/blog/` named `{slug}-{name}.{ext}` and reference in the body as `/images/blog/{slug}-{name}.{ext}` (a virtual path resolved to the optimized asset; no file is committed under `public/`).
 
 Write in the house voice: see `docs/style-guide.md` (openings, argument, links with title attributes, endings).
 
@@ -70,7 +70,7 @@ The Zod schema in `src/content.config.ts` and the Keystatic field schema in `key
 
 ## Endpoint conventions
 
-Discovery endpoints (RSS/JSON feeds, llms.txt, license, nodeinfo, .well-known/*) live in `src/pages/` and consume `src/site.config.ts`. The Atom feed and JSON Feed render full post HTML using `@markdoc/markdoc` via `src/utils/feed.ts`.
+Discovery endpoints (RSS/JSON feeds, llms.txt, license, nodeinfo, .well-known/*) live in `src/pages/` and consume `src/site.config.ts`. The Atom feed and JSON Feed carry the full post HTML that Astro renders, via `src/utils/feed.ts`.
 
 ## Testing changes
 

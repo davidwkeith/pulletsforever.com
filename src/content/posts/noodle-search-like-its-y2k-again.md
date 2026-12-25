@@ -24,14 +24,13 @@ npx @dwk/noodle
 
 On first run it asks which provider you want (Claude CLI or OpenAI), and what port to use. Then you open localhost:3000 and search. There's even a "Lucky Me" button that jumps straight to the top result, back when "I'm Feeling Lucky" wasn't a joke.
 
-{% compare
-   before="/images/blog/noodle-search-like-its-y2k-again-google_results.webp"
-   beforeAlt="Google search results for thermostat showing sponsored product ads"
-   beforeLabel="Google"
-   after="/images/blog/noodle-search-like-its-y2k-again-search_results.webp"
-   afterAlt="Noodle search results for thermostat showing Wikipedia and informational links"
-   afterLabel="Noodle"
-   caption="Drag to compare Google and Noodle for \"thermostat\"" /%}
+<figure class="compare">
+
+![Google search results for thermostat showing sponsored product ads](/images/blog/noodle-search-like-its-y2k-again-google_results.webp "Google")
+![Noodle search results for thermostat showing Wikipedia and informational links](/images/blog/noodle-search-like-its-y2k-again-search_results.webp "Noodle")
+
+<figcaption>Drag to compare Google and Noodle for "thermostat"</figcaption>
+</figure>
 
 The best part is adding it as your default search engine. Chrome, Edge, and Brave let you right-click the URL bar and add it directly. Firefox requires a couple more clicks through settings. Safari, predictably, doesn't support custom search engines at all without third-party tools.
 

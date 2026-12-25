@@ -77,7 +77,7 @@ WriteFreely supports untitled posts (the slug becomes a random ID like `a1b2c3d4
 WriteFreely API returns content as **Markdown** — this is the cleanest import source. Minimal conversion needed:
 
 **Adjustments:**
-- WriteFreely uses standard CommonMark Markdown — compatible with Markdoc
+- WriteFreely uses standard CommonMark Markdown — compatible with this blog
 - Check for and strip any HTML embedded in the Markdown (WriteFreely allows inline HTML)
 - Image URLs may reference external hosts — download to local
 - Math blocks (`$$...$$`) — WriteFreely supports LaTeX math → keep as-is or note for review
@@ -122,4 +122,4 @@ Self-hosted WriteFreely:
 - **Federation URLs**: Posts may have been federated via ActivityPub. The original URL is the canonical source — federated copies on Mastodon etc. are not imported.
 - **Single-user vs multi-user**: Self-hosted WriteFreely instances may be single-user (no username in the URL path) or multi-user. Check the API response structure.
 - **snap.as image CDN**: Write.as Pro uses `i.snap.as` for image hosting. These URLs are stable but tied to the account.
-- **Math content**: WriteFreely is popular with academic writers. Posts may contain LaTeX math notation — preserve it but note that Markdoc doesn't render math natively.
+- **Math content**: WriteFreely is popular with academic writers. Posts may contain LaTeX math notation — preserve it but note that this blog doesn't render math natively.

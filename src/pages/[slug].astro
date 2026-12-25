@@ -8,6 +8,8 @@ import {
   relatedPosts,
   type Post,
 } from "../utils/feed.ts";
+import { hasFootnotes } from "../utils/remark-posts.ts";
+import ImageCompare from "../components/ImageCompare.astro";
 import siteConfig from "../site.config.ts";
 
 export async function getStaticPaths() {
@@ -44,10 +46,10 @@ const heroOgImage = post.data.image
   : undefined;
 
 const minutes = readingMinutes(post.body);
-// Posts with footnotes get their "-dwk" signature injected by the
-// `fnblock` Markdoc transform so it sits before the footnote section.
-// Footnote-less posts render the signature here at the end of the body.
-const hasFootnotes = /^\[\^[^\]]+\]:/m.test(post.body ?? "");
+// Posts with footnotes get their "-dwk" signature from `remark-posts.ts`, so
+// it sits before the footnote section. Other posts get it here.
+const signed = hasFootnotes(post.body);
+const hasImageCompare = post.body?.includes('<figure class="compare">');
 const dayMonthYear = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   month: "long",
@@ -101,7 +103,8 @@ const articleJsonLd = {
 
     <article class="e-content">
       <Content />
-      {!hasFootnotes && <p class="signature">-dwk</p>}
+      {!signed && <p class="signature">-dwk</p>}
+      {hasImageCompare && <ImageCompare />}
     </article>
 
     {

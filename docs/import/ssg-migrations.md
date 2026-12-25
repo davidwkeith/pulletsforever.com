@@ -41,10 +41,10 @@ Most SSGs distinguish between these content types by directory:
 
 | Content type | Common directories | Import as |
 | --- | --- | --- |
-| Blog posts | `content/posts/`, `_posts/`, `blog/`, `source/_posts/` | `.mdoc` files in `src/content/posts/` |
+| Blog posts | `content/posts/`, `_posts/`, `blog/`, `source/_posts/` | `.md` files in `src/content/posts/` |
 | Static pages | `content/`, `_pages/`, `src/pages/` | `.astro` files in `src/pages/` |
 | Documentation | `docs/`, `content/docs/` | Static pages or a docs section |
-| Drafts | `_drafts/`, files with `draft: true` | `.mdoc` with `draft: true` |
+| Drafts | `_drafts/`, files with `draft: true` | `.md` with `draft: true` |
 
 Ask the owner how to handle documentation content — it may become blog posts, static pages, or be dropped entirely.
 
@@ -75,7 +75,7 @@ These fields appear across all SSGs with consistent semantics:
 | `categories` | `tags` | Merge with tags — Anglesite uses a flat tag list |
 | `draft` / `published` | `draft` | Invert `published: false` → `draft: true` |
 | `image` / `featured_image` / `cover` / `hero` / `thumbnail` | `image` | Name varies wildly by theme — check all common names |
-| `slug` / `permalink` | filename | Use as `.mdoc` filename; `permalink` also feeds redirects |
+| `slug` / `permalink` | filename | Use as `.md` filename; `permalink` also feeds redirects |
 | `aliases` (Hugo) | — | Generate `_redirects` entries |
 | `layout` / `template` | — | Skip — Anglesite uses its own layouts |
 | `sidebar_*` / `weight` / `order` | — | Skip — ordering metadata |
@@ -214,7 +214,7 @@ Jekyll uses Kramdown which adds attribute syntax:
 
 Most SSGs allow raw HTML in Markdown. Convert to Markdown equivalents where possible:
 - `<div class="note">` → `> **Note:**`
-- `<details><summary>Title</summary>` → keep (standard HTML, works in Markdoc)
+- `<details><summary>Title</summary>` → keep (standard HTML, works in Markdown)
 - `<table>` → Markdown table if simple
 - Anything else → strip the tags, keep the text content
 

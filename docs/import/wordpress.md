@@ -31,7 +31,7 @@ WordPress exposes a public JSON API at `/wp-json/wp/v2/`. No authentication need
 | `title.rendered` | `title` | HTML entities may need decoding |
 | `excerpt.rendered` | `description` | Strip HTML tags, truncate to 1–2 sentences |
 | `date` | `publishDate` | ISO 8601 → YYYY-MM-DD |
-| `slug` | filename | Used as `.mdoc` filename |
+| `slug` | filename | Used as `.md` filename |
 | `content.rendered` | body | Full HTML → convert to Markdown |
 | `featured_media` | `image` | Media ID → fetch `/wp-json/wp/v2/media/ID` for `source_url` |
 | `categories` | `tags` | Array of IDs → look up names from categories endpoint |

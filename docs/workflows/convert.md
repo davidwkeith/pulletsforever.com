@@ -23,7 +23,7 @@ Hugo, Jekyll, Next.js, Gatsby, Nuxt, Docusaurus, VuePress, MkDocs, Eleventy, Hex
 2. Read the shared guidance doc: `docs/import/ssg-migrations.md`
 3. Read the platform-specific doc: `docs/import/PLATFORM.md`
 4. Scaffold Anglesite project in the current directory
-5. Convert content to Markdoc (`.mdoc`) files in `src/content/posts/`
+5. Convert content to Markdown (`.md`) files in `src/content/posts/`
 6. Copy and optimize images to `public/images/blog/`
 7. Generate redirect mappings from old URL patterns
 8. Run `npm run build` to verify
@@ -31,7 +31,7 @@ Hugo, Jekyll, Next.js, Gatsby, Nuxt, Docusaurus, VuePress, MkDocs, Eleventy, Hex
 
 ## Content format
 
-Converted posts land as `.mdoc` files in `src/content/posts/` with frontmatter:
+Converted posts land as `.md` files in `src/content/posts/` with frontmatter:
 
 ```yaml
 title: "Post Title"

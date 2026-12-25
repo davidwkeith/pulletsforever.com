@@ -91,7 +91,7 @@ Docusaurus uses MDX with custom components:
 - `import TabItem from '@theme/TabItem'` → remove
 - `<BrowserWindow>` → strip wrapper
 - `<CodeBlock>` → standard code fence
-- `<details><summary>Title</summary>` → keep (standard HTML supported in Markdoc)
+- `<details><summary>Title</summary>` → keep (standard HTML supported in Markdown)
 
 **Links:**
 - `[text](./other-doc.md)` → resolve to absolute path
