@@ -5,7 +5,7 @@ publishDate: "2027-01-05"
 image: "../../assets/blog/your-favorite-nonprofit-needs-an-it-team-you-can-be-one-now-hero.webp"
 imageAlt: "A watercolor-style illustration of one person in a helmet on the front seat of an eight-seat red bicycle, on a street of bungalows and palm trees, looking back with a hand held out to seven empty saddles"
 tags: [ai, cloudflare, nonprofits]
-draft: false
+draft: true
 ---
 
 ![A watercolor-style illustration of one person in a helmet on the front seat of an eight-seat red bicycle, on a street of bungalows and palm trees, looking back with a hand held out to seven empty saddles](/images/blog/your-favorite-nonprofit-needs-an-it-team-you-can-be-one-now-hero.webp)
