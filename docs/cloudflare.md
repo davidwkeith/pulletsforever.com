@@ -30,7 +30,9 @@ Typical configuration after domain is on Cloudflare:
 
 ## Web Analytics
 
-Enabled on the Pages project. Cloudflare auto-injects the beacon script. No additional configuration needed. Privacy-first: no cookies, no personal data collected.
+Automatic setup is on for the `pulletsforever.com` zone, so Cloudflare adds the beacon script to each HTML page. Do not add the script to a layout: Cloudflare permits [one snippet on a page](https://developers.cloudflare.com/web-analytics/faq/). Privacy-first: no cookies, no personal data collected.
+
+The Content Security Policy in `public/_headers` must permit the full host `https://static.cloudflareinsights.com` in `script-src` and `script-src-elem`, and `'self'` in `connect-src`. Cloudflare adds a version to the script address (`/beacon.min.js/v…`). A policy path with no `/` at its end [permits only that exact address](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy), and `*` is not a wildcard in a path.
 
 Dashboard: `https://dash.cloudflare.com/?to=/:account/web-analytics`
 
