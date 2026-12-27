@@ -2,6 +2,12 @@
 
 How Pullets Forever posts sound, drawn from the 2025–2026 posts. For frontmatter, images and publishing mechanics see [content-guide.md](content-guide.md).
 
+## Pick the subject
+
+Write about something you did yourself, with a thing that people look up by name. Before you draft, complete this sentence: "I did X with Y, and I found Z."
+
+> I asked three LLMs to write an art brief for a pelican riding a bicycle, then rendered all three briefs through the same image model. Only one of them had taste.
+
 ## Voice
 
 First person, plainspoken, a little wry. Write like an engineer explaining something over dinner, not like a press release. Lots of dry humor, much of it at my own expense:
@@ -17,10 +23,12 @@ Earn authority with lived experience, not titles: Apple campus in 2007, product 
 Open on a scene, a confession, or a blunt hook. Never on background.
 
 - Scene: "Standing in the dairy aisle, staring at fourteen brands of sour cream…"
-- Confession: "The keyboard is the reason you're reading me at all."
+- Confession: "I'm fine at editing an image prompt and bad at writing one."
 - Hook: "Claude really didn't want to write an application in Brainfuck."
 
 Follow up with a short reframe, often two clipped sentences: "The problem isn't knowledge. The problem is math."
+
+Then name the thing and the test before the first heading: "The brief is the only variable."
 
 ## Argument
 
@@ -30,19 +38,30 @@ Opinion posts make one claim, and say it outright, often bolded on its own line:
 
 Then steelman the other side ("I'll grant all of it."), and only then rebut. Back claims with concrete numbers ("5 errors in 3,617 messages", "ten hours. On one assignment."). Say plainly where the tool or argument falls short. Every how-to post has a "what you still own" or "is it better? Sometimes." beat.
 
+## Evidence and pictures
+
+Show the result, not only the claim. Give each main result its own picture, and give the measurement you took:
+
+> I currently have a stock pot on a back burner at 20% power, and the stock is a perfect 92 degrees C (198 degrees F).
+
+If the reader can use your prompt, spec or code, put all of it in the post.
+
 ## Structure
 
-- **Titles:** Title Case, punchy, often two short sentences in tension: "Handwriting Is an Inheritance. Typing Is a Right." / "20 Years of Banning Phones. We Don't Have That Long for AI."
-- **Description:** one or two sentences that state the claim or the payoff, not the topic.
-- **Headings:** short, sentence case, conversational ("Ask a novelist", "What a sane curriculum does", "Why it works"). No "Introduction" or "Conclusion".
+- **Titles:** Title Case, in one of three forms. Name the product or the task in each one.
+  - One plain claim: "Claude Writes Better Image Prompts Than I Do"
+  - Two short sentences in tension: "20 Years of Banning Phones. We Don't Have That Long for AI."
+  - A review: the product, then the word "review" and the angle: "Copper Charlie Review: Day One with a Battery Induction Range"
+- **Description:** one or two sentences that state the test and the result, not the topic. Use 100 to 160 characters.
+- **Headings:** short, sentence case, and named for the thing in the section ("The cooktop", "ChatGPT", "The verdict"). A conversational heading is good when it still says what is there ("Ask a novelist"). No "Introduction" or "Conclusion".
 - **Paragraphs:** short. One idea each. A one-line paragraph is fine for emphasis.
 - **Bold run-in leads** for a sequence of parallel items (layers, lessons, rules), each a full paragraph: "**1. Pedagogical identity.** The Gem's system prompt…"
 - **Bullet lists** only for genuinely list-shaped things: takeaways, recommendations, citations. Not for argument.
-- **Length:** essays 1,500–2,500 words; project announcements ~500.
+- **Length:** as long as the test needs. Stop when the result is clear.
 
 ## Links
 
-Link generously; readers click everything. Every product, person, study, spec and quote gets a link to the primary source. Every link gets a title attribute in the form `"Page Title — Publisher"`:
+Link generously. Every product, person, study, spec and quote gets a link to the primary source. Every link gets a title attribute in the form `"Page Title — Publisher"`:
 
 ```markdown
 [Super Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/super-bot-fight-mode/ "Super Bot Fight Mode — Cloudflare Docs")
@@ -50,6 +69,7 @@ Link generously; readers click everything. Every product, person, study, spec an
 
 - Books go to Bookshop.org. Concepts go to Wikipedia. Docs go to the vendor's docs, not a blog about them.
 - Check every URL before publishing. A 404 means the homework wasn't done.
+- Link to your own earlier post on the same subject, and add a link back from that post.
 
 ## Footnotes
 
@@ -63,7 +83,9 @@ End on a short line that calls back to the opening or flips the thesis into a pu
 
 - "The best feedback is the feedback that actually gets written."
 - "No guestbook, but PRs welcome."
-- "That's why a quarter-million-dollar Olivetti exists."
+- "I'd never heard of Charley Harper, and now I have a new ornament for my Saturnalia tree."
+
+When you want replies, ask one question that a reader can answer, and say where to answer it. Every post needs an ending, reviews too.
 
 ## Mechanics
 
@@ -73,6 +95,13 @@ End on a short line that calls back to the opening or flips the thesis into a pu
 - Name AI models when the model matters to the story (e.g., comparing them); otherwise say "Claude" or "the agent".
 - Tags are lowercase and few (`ai`, `education`, `cloudflare`, `projects`…).
 - Hero image with a descriptive, literal `imageAlt`.
+
+## Before and after you publish
+
+- Check the year in `publishDate`.
+- Remove empty headings and leftover lines.
+- If a post promises more, write the follow-up or remove the promise.
+- Add each share link to the `syndication` field.
 
 ## Don't
 
