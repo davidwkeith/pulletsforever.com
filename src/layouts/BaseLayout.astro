@@ -2,6 +2,11 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import siteConfig from "../site.config.ts";
+import { readConfigFromString } from "../../scripts/config.ts";
+import {
+  standardSiteDocumentURI,
+  standardSitePublicationURI,
+} from "../../scripts/standard-site.ts";
 import "../styles/global.css";
 
 interface Props {
@@ -9,6 +14,10 @@ interface Props {
   description?: string;
   image?: string;
   jsonLd?: Record<string, unknown>;
+  /** The post's path, such as `/my-post/`. Only a post has a Standard.site record. */
+  documentPath?: string;
+  /** The post's publish date. The key of its record is made from this date and the path. */
+  documentDate?: Date;
 }
 
 const {
@@ -16,6 +25,8 @@ const {
   description = siteConfig.description,
   image,
   jsonLd,
+  documentPath,
+  documentDate,
 } = Astro.props;
 
 const siteOrigin = (Astro.site ?? new URL(siteConfig.url));
@@ -42,6 +53,15 @@ const configContent = existsSync(configPath)
   : "";
 const aiModel =
   configContent.match(/^AI_MODEL=(.+)$/m)?.[1]?.trim() ?? "Claude";
+// Standard.site: links from the page to its AT Protocol records. Anglesite writes
+// both values to `.site-config` when it first publishes the records. Until then
+// there are no records to name, so the page has no links.
+const atprotoDID = readConfigFromString(configContent, "ATPROTO_DID");
+const atprotoSiteID = readConfigFromString(configContent, "ATPROTO_SITE_ID");
+const standardSiteIdentity =
+  atprotoDID && atprotoSiteID
+    ? { did: atprotoDID, siteID: atprotoSiteID }
+    : undefined;
 const generator = `Anglesite ${version} (${aiModel}, ${Astro.generator})`;
 
 const websiteJsonLd = jsonLd ?? siteConfig.schema;
@@ -84,6 +104,19 @@ const isHome = Astro.url.pathname === "/";
         title={link.title}
       />
     ))}
+
+    {standardSiteIdentity && (
+      <link
+        rel="site.standard.publication"
+        href={standardSitePublicationURI(standardSiteIdentity.did, standardSiteIdentity.siteID)}
+      />
+    )}
+    {standardSiteIdentity && documentPath && (
+      <link
+        rel="site.standard.document"
+        href={standardSiteDocumentURI(standardSiteIdentity.did, standardSiteIdentity.siteID, documentPath, documentDate)}
+      />
+    )}
 
     {websiteJsonLd && (
       <script
