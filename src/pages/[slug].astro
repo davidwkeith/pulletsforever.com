@@ -74,6 +74,8 @@ const articleJsonLd = {
   description={post.data.description}
   image={heroOgImage}
   jsonLd={articleJsonLd}
+  documentPath={Astro.url.pathname}
+  documentDate={post.data.publishDate}
 >
   <div class="h-entry">
     <h1 class="p-name">{post.data.title}</h1>
