@@ -61,6 +61,6 @@
   },
   "overrides": {
     "devalue": "^5.9.4",
-    "js-yaml": "^4.3.2"
+    "js-yaml": "^4.3.3"
   }
 }
